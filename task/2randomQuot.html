@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Quote Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f9;
+            margin: 0;
+        }
+        .quote-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+        .quote-text {
+            font-size: 24px;
+            font-style: italic;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .quote-author {
+            font-size: 18px;
+            color: #777;
+            margin-bottom: 25px;
+        }
+        .new-quote-btn {
+            background-color: #6c5ce7;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .new-quote-btn:hover {
+            background-color: #5b4bd6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quote-container">
+    <p class="quote-text" id="quote-text">"Click the button to generate a quote."</p>
+    <p class="quote-author" id="quote-author">- Author</p>
+    <button class="new-quote-btn" onclick="generateQuote()">New Quote</button>
+</div>
+
+<script>
+    const quotes = [
+        {
+            text: "The greatest glory in living lies not in never falling, but in rising every time we fall.",
+            author: "Nelson Mandela"
+        },
+        {
+            text: "The way to get started is to quit talking and begin doing.",
+            author: "Walt Disney"
+        },
+        {
+            text: "Your time is limited, so don't waste it living someone else's life.",
+            author: "Steve Jobs"
+        },
+        {
+            text: "If life were predictable it would cease to be life, and be without flavor.",
+            author: "Eleanor Roosevelt"
+        },
+        {
+            text: "If you look at what you have in life, you'll always have more.",
+            author: "Oprah Winfrey"
+        }
+    ];
+
+    function generateQuote() {
+        const randomIndex = Math.floor(Math.random() * quotes.length);
+        const randomQuote = quotes[randomIndex];
+        
+        document.getElementById('quote-text').innerHTML = `"${randomQuote.text}"`;
+        document.getElementById('quote-author').innerHTML = `- ${randomQuote.author}`;
+    }
+</script>
+
+</body>
+</html>
