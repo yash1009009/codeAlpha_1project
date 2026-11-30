@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcard App</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background-color: #f0f2f5; margin: 0; }
+        .flashcard { width: 300px; height: 200px; cursor: pointer; perspective: 1000px; }
+        .card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
+        .flashcard.flipped .card-inner { transform: rotateY(180deg); }
+        .card-front, .card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); padding: 20px; box-sizing: border-box; }
+        .card-front { background-color: #ffffff; color: #333333; }
+        .card-back { background-color: #3f51b5; color: #ffffff; transform: rotateY(180deg); }
+        button { margin-top: 20px; padding: 10px 20px; font-size: 16px; cursor: pointer; border: none; border-radius: 5px; background-color: #3f51b5; color: #ffffff; }
+    </style>
+</head>
+<body>
+    <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="card-inner">
+            <div class="card-front">
+                <h2 id="question">What is 2 + 2?</h2>
+            </div>
+            <div class="card-back">
+                <h2 id="answer">4</h2>
+            </div>
+        </div>
+    </div>
+    <button onclick="nextCard()">Next Question</button>
+
+    <script>
+        const flashcards = [
+            { question: "What is 2 + 2?", answer: "4" },
+            { question: "What is the capital of France?", answer: "Paris" },
+            { question: "What is 5 x 5?", answer: "25" }
+        ];
+        let currentIndex = 0;
+
+        function nextCard() {
+            const card = document.querySelector('.flashcard');
+            card.classList.remove('flipped');
+            setTimeout(() => {
+                currentIndex = (currentIndex + 1) % flashcards.length;
+                document.getElementById('question').innerText = flashcards[currentIndex].question;
+                document.getElementById('answer').innerText = flashcards[currentIndex].answer;
+            }, 300);
+        }
+    </script>
+</body>
+</html>
