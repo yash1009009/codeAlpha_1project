@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Tracker</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .tracker-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        input {
+            width: calc(100% - 22px);
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        button {
+            background-color: #27ae60;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #219150;
+        }
+        .total-calories {
+            margin-top: 25px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin-top: 25px;
+            text-align: left;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        li {
+            background-color: #f9f9f9;
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        li span {
+            color: #27ae60;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="tracker-container">
+    <h2>Fitness Tracker</h2>
+    <div class="input-group">
+        <input type="text" id="activity" placeholder="Activity name (e.g., Running)">
+        <input type="number" id="calories" placeholder="Calories burned (e.g., 300)">
+        <button onclick="addActivity()">Add Activity</button>
+    </div>
+    
+    <div class="total-calories">
+        Total Calories: <span id="total-display">0</span>
+    </div>
+    
+    <ul id="activity-list"></ul>
+</div>
+
+<script>
+    let totalCalories = 0;
+
+    function addActivity() {
+        const activityInput = document.getElementById('activity');
+        const caloriesInput = document.getElementById('calories');
+        const activityList = document.getElementById('activity-list');
+        const totalDisplay = document.getElementById('total-display');
+
+        const activity = activityInput.value;
+        const calories = parseInt(caloriesInput.value);
+
+        if (activity === '' || isNaN(calories) || calories <= 0) {
+            alert('Please enter a valid activity and calorie amount.');
+            return;
+        }
+
+        totalCalories += calories;
+        totalDisplay.innerText = totalCalories;
+
+        const listItem = document.createElement('li');
+        listItem.innerHTML = `
+            ${activity}
+            <span>${calories} kcal</span>
+        `;
+        activityList.appendChild(listItem);
+
+        activityInput.value = '';
+        caloriesInput.value = '';
+    }
+</script>
+
+</body>
+</html>
